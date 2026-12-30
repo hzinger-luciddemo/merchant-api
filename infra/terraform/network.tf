@@ -1,3 +1,18 @@
+# EG-3: webhook delivery to partner-hosted endpoints over HTTPS via NAT. Owner: application-eng
+# Destinations are validated in code (SSRF) because partner hosts are customer-supplied.
+resource "aws_security_group" "webhook_dispatcher" {
+  name   = "merchant-webhook-dispatcher"
+  vpc_id = var.vpc_id
+
+  egress {
+    description = "HTTPS to partner webhook endpoints via NAT"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
 resource "aws_security_group" "alb" {
   name   = "merchant-api-alb"
   vpc_id = var.vpc_id

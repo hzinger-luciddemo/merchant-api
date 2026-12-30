@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Merchant API
-  version: 1.4.0
+  version: 1.5.0
 servers:
   - url: https://api.merchant.example.com
 security:
@@ -28,6 +28,25 @@ paths:
       summary: List products
       responses:
         "200": { description: OK }
+  /v1/webhook-subscriptions:
+    get:
+      summary: List webhook subscriptions
+      responses:
+        "200": { description: OK }
+    post:
+      summary: Register an https endpoint to receive order event webhooks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, events]
+              properties:
+                url: { type: string, format: uri, description: "Public https URL; private addresses are rejected" }
+                events: { type: array, items: { type: string, enum: [order.created, order.updated, order.cancelled] } }
+      responses:
+        "201": { description: Created }
 components:
   securitySchemes:
     bearerAuth:
