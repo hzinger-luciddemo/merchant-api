@@ -32,3 +32,17 @@ resource "aws_security_group" "api_tasks" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+resource "aws_security_group" "webhook_dispatcher" {
+  name   = "merchant-api-webhook-dispatcher"
+  vpc_id = var.vpc_id
+
+  # EG-3: dispatcher sends signed HTTPS webhooks to partner endpoints.
+  egress {
+    description = "HTTPS egress to partner-hosted webhook endpoints"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
