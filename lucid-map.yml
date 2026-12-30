@@ -1,0 +1,32 @@
+version: 1
+project: merchant-api
+github_repo: "acme/merchant-api"
+lucid_repository: "Demo / API Apps"
+owner: "Hannah Zinger (hzinger@lucidsuitedemo.com)"
+# `triggers` are path hints. The sync also classifies each change by meaning, so an
+# OpenAPI, Terraform or code change can affect an artifact without its source doc being edited.
+artifacts:
+  - artifact_type: system_context
+    title: "Merchant API - System Context"
+    lucid_doc_id: "e801b9a7-c096-43f4-a8c9-03c6255b8ea9"
+    template: "System Context"
+    owner: "hzinger@lucidsuitedemo.com"
+    sources: ["docs/architecture/system-context.md"]
+    triggers: ["src/**", "requirements.txt", "infra/terraform/ecs.tf", "docs/adr/**"]
+    last_synced_sha: ""
+  - artifact_type: data_flow_trust_boundary
+    title: "Merchant API - Data Flow and Trust Boundaries"
+    lucid_doc_id: "d82543f7-8df6-4318-986e-e9fa18117be1"
+    template: "Data Flow and Trust Boundary"
+    owner: "hzinger@lucidsuitedemo.com"
+    sources: ["docs/architecture/data-flow-trust-boundary.md"]
+    triggers: ["src/**", "openapi.yaml", "infra/terraform/**", "docs/adr/**"]
+    last_synced_sha: ""
+  - artifact_type: ingress_egress
+    title: "Merchant API - Ingress and Egress"
+    lucid_doc_id: ""            # not generated yet; source doc is ready
+    template: "Ingress/Egress"
+    owner: "hzinger@lucidsuitedemo.com"
+    sources: ["docs/architecture/ingress-egress.md"]
+    triggers: ["infra/terraform/network.tf", "openapi.yaml", "docs/architecture/ingress-egress.md"]
+    last_synced_sha: ""
